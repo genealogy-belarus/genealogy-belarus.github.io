@@ -17,7 +17,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="Genealogy Belarus">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231B362D'/%3E%3Cpath d='M16 20c4-2 9-1 12 2v22c-3-3-8-4-12-2V20z' fill='%238C6A3E'/%3E%3Cpath d='M48 20c-4-2-9-1-12 2v22c3-3 8-4 12-2V20z' fill='%238C6A3E'/%3E%3Cpath d='M32 22v22' stroke='%23F3EDE2' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231B362D'/%3E%3Cpath d='M16 20c4-2 9-1 12 2v22c-3-3-8-4-12-2V20z' fill='%238C6A3E'/%3E%3Cpath d='M48 20c-4-2-9-1-12 2v22c3-3 8-4 12-2V20z' fill='%238C6A3E'/%3E%3Cpath d='M32 22v22' stroke='%23F2ECE1' stroke-width='1.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -43,7 +43,7 @@
         <rect width="64" height="64" rx="14" fill="#1B362D"/>
         <path d="M14 20c5-2.6 11-1.4 14 2.2v23c-3-3.4-9-4.6-14-2.2V20z" fill="#8C6A3E"/>
         <path d="M50 20c-5-2.6-11-1.4-14 2.2v23c3-3.4 9-4.6 14-2.2V20z" fill="#8C6A3E"/>
-        <path d="M32 23v22.5" stroke="#F3EDE2" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M32 23v22.5" stroke="#F2ECE1" stroke-width="1.6" stroke-linecap="round"/>
       </svg>
       <span class="brand-text">
         <span class="brand-title" data-lang="ru">ГЕНЕАЛОГИЯ И РОДОСЛОВНАЯ</span>
@@ -209,27 +209,37 @@
           <h3 data-lang="ru">Форма заявки</h3>
           <h3 data-lang="en">Request form</h3>
           <form action="https://formsubmit.co/iijii@mail.ru" method="POST">
-            <input type="hidden" name="_subject" value="Genealogy Belarus — Blog request">
-            <input type="hidden" name="_next" value="https://genealogy-belarus.github.io/blog.html">
+            <input type="hidden" name="_subject" value="Новая заявка с сайта Генеалогия и Родословная">
             <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://genealogy-belarus.github.io/">
             <div class="field">
               <label for="name" data-lang="ru">Ваше имя</label>
               <label for="name" data-lang="en">Your name</label>
               <input type="text" id="name" name="name" required>
             </div>
             <div class="field">
-              <label for="contact" data-lang="ru">Контакт для ответа (Telegram, WhatsApp или Email)</label>
-              <label for="contact" data-lang="en">Contact for reply (Telegram, WhatsApp or Email)</label>
+              <label for="phone" data-lang="ru">Номер телефона (WhatsApp / Viber / Telegram)</label>
+              <label for="phone" data-lang="en">Phone number (WhatsApp / Viber / Telegram)</label>
+              <input type="tel" id="phone" name="phone" placeholder="+375 …">
+            </div>
+            <div class="field">
+              <label for="contact" data-lang="ru">Telegram (@ник) или Email для ответа</label>
+              <label for="contact" data-lang="en">Telegram (@nickname) or Email for reply</label>
               <input type="text" id="contact" name="contact" required>
             </div>
             <div class="field">
-              <label for="message" data-lang="ru">Суть запроса (ФИО, деревня, годы)</label>
-              <label for="message" data-lang="en">Request summary (names, village, years)</label>
+              <label for="message" data-lang="ru">Опишите ваш запрос (ФИО предков, деревня, годы или шифры)</label>
+              <label for="message" data-lang="en">Describe your request (names, village, years or ciphers)</label>
               <textarea id="message" name="message" rows="4" required></textarea>
             </div>
+            <div class="form-consent">
+              <input type="checkbox" id="consent" name="consent" required>
+              <label for="consent" data-lang="ru">Согласен(на) на обработку персональных данных для ответа на запрос. Связь строго текстом.</label>
+              <label for="consent" data-lang="en">I consent to the processing of personal data to respond to my request. Text-only communication.</label>
+            </div>
             <button type="submit" class="btn btn-primary btn-block">
-              <span data-lang="ru">Отправить на бесплатную оценку</span>
-              <span data-lang="en">Send for free assessment</span>
+              <span data-lang="ru">Отправить запрос на бесплатную оценку</span>
+              <span data-lang="en">Send free assessment request</span>
             </button>
             <p class="form-note" data-lang="ru">Нажимая кнопку, вы соглашаетесь на обработку персональных данных для ответа на запрос. Связь строго текстом.</p>
             <p class="form-note" data-lang="en">By clicking, you consent to processing of personal data to respond to your request. Text-only communication.</p>
@@ -239,6 +249,8 @@
         <div class="quick-contacts">
           <div class="quick-contacts-note" data-lang="ru">Связь строго текстом — в читальных залах звонки запрещены.</div>
           <div class="quick-contacts-note" data-lang="en">Text-only communication — phone calls are not allowed in reading rooms.</div>
+
+          <div class="quick-phone">Мессенджеры (только текст): +375 (25) 535-44-12</div>
 
           <div class="messenger-row">
             <a class="messenger-btn" href="https://t.me/+375255354412" target="_blank" rel="noopener">
@@ -277,8 +289,8 @@
       <div class="footer-brand">
         <svg class="brand-logo" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <rect width="64" height="64" rx="14" fill="#8C6A3E"/>
-          <path d="M14 20c5-2.6 11-1.4 14 2.2v23c-3-3.4-9-4.6-14-2.2V20z" fill="#F3EDE2"/>
-          <path d="M50 20c-5-2.6-11-1.4-14 2.2v23c3-3.4 9-4.6 14-2.2V20z" fill="#F3EDE2"/>
+          <path d="M14 20c5-2.6 11-1.4 14 2.2v23c-3-3.4-9-4.6-14-2.2V20z" fill="#F2ECE1"/>
+          <path d="M50 20c-5-2.6-11-1.4-14 2.2v23c3-3.4 9-4.6 14-2.2V20z" fill="#F2ECE1"/>
           <path d="M32 23v22.5" stroke="#1B362D" stroke-width="1.6" stroke-linecap="round"/>
         </svg>
         <span class="brand-title" data-lang="ru">ГЕНЕАЛОГИЯ И РОДОСЛОВНАЯ</span>
@@ -315,8 +327,8 @@
     <div class="author-credit">
       <svg width="22" height="22" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <rect width="64" height="64" rx="14" fill="#8C6A3E"/>
-        <path d="M14 20c5-2.6 11-1.4 14 2.2v23c-3-3.4-9-4.6-14-2.2V20z" fill="#F3EDE2"/>
-        <path d="M50 20c-5-2.6-11-1.4-14 2.2v23c3-3.4 9-4.6 14-2.2V20z" fill="#F3EDE2"/>
+        <path d="M14 20c5-2.6 11-1.4 14 2.2v23c-3-3.4-9-4.6-14-2.2V20z" fill="#F2ECE1"/>
+        <path d="M50 20c-5-2.6-11-1.4-14 2.2v23c3-3.4 9-4.6 14-2.2V20z" fill="#F2ECE1"/>
       </svg>
       <span data-lang="ru">Создание и оформление сайта — <a href="https://t.me/+375255354412" target="_blank" rel="noopener">заказать в Telegram</a></span>
       <span data-lang="en">Website design and development — <a href="https://t.me/+375255354412" target="_blank" rel="noopener">order on Telegram</a></span>
