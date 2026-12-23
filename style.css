@@ -214,7 +214,7 @@ a:hover { color: var(--bronze); }
   font-size: 0.74rem;
   flex-shrink: 0;
 }
-.lang-switch button {
+.lang-switch :is(button,a) {
   font-family: inherit;
   background: transparent;
   border: none;
@@ -225,8 +225,8 @@ a:hover { color: var(--bronze); }
   letter-spacing: 0.04em;
   transition: all var(--transition);
 }
-.lang-switch button.active { background: var(--ink); color: #fff; }
-.lang-switch button:hover:not(.active) { color: var(--ink); }
+.lang-switch :is(button,a).active { background: var(--ink); color: #fff; }
+.lang-switch :is(button,a):hover:not(.active) { color: var(--ink); }
 
 .burger {
   display: none;
@@ -1038,8 +1038,6 @@ a:hover { color: var(--bronze); }
   color: var(--ink);
 }
 
-.lang-en [data-lang="ru"] { display: none !important; }
-.lang-ru [data-lang="en"] { display: none !important; }
 
 .divider { height: 1px; background: var(--border); margin: 32px 0; border: 0; }
 .muted { color: var(--muted); }
@@ -1141,7 +1139,7 @@ a:hover { color: var(--bronze); }
   .faq-item summary { font-size: 1rem; padding: 16px 18px; }
   .faq-item .faq-body { padding: 0 18px 18px; }
   .article-page .cover { max-height: 220px; }
-  .lang-switch button { padding: 5px 8px; font-size: 0.72rem; }
+  .lang-switch :is(button,a) { padding: 5px 8px; font-size: 0.72rem; }
 
   .card { padding: 20px; }
   .service-card .body, .article-card .body { padding: 18px 20px 20px; }
@@ -1213,3 +1211,26 @@ a:hover { color: var(--bronze); }
     scroll-behavior: auto !important;
   }
 }
+
+/* ===== Типографика ===== */
+h1,h2,h3,h4{text-wrap:balance}
+p,li{text-wrap:pretty}
+main p,section p,section li{text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
+.page-hero p,.section-head p{text-align:center;text-align-last:center;hyphens:manual;text-wrap:balance;max-width:720px;margin-inline:auto}
+@media(max-width:600px){.page-hero p,.section-head p,.hero p{text-align:left;text-align-last:left;text-wrap:pretty}}
+.b2b strong{color:#fff}
+.lang-switch a{display:inline-block;text-decoration:none}
+/* ===== Виджет ===== */
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:1000;width:60px;height:60px;border-radius:50%;border:2px solid #F5F0E6;background:#8C6A3E;color:#fff;box-shadow:0 8px 24px rgba(27,54,45,.35);cursor:pointer;display:grid;place-items:center;opacity:0;visibility:hidden;transform:translateY(12px);transition:.25s}
+.fab.show{opacity:1;visibility:visible;transform:none}.fab svg{width:30px;height:30px}
+.chat{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:1000;width:min(360px,calc(100vw - 32px));max-height:calc(100vh - 110px);max-height:calc(100dvh - 110px);overflow-y:auto;background:#F5F0E6;border:1px solid #E0D8C7;border-radius:18px;box-shadow:0 16px 48px rgba(27,54,45,.28)}
+.chat[hidden]{display:none}
+.chat-head{background:#1B362D;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:600}
+.chat-head button{background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer}
+.chat-body{padding:14px}
+.bubble{background:#fff;border-radius:14px 14px 14px 4px;padding:10px 14px;margin-bottom:8px;font-size:.92rem;line-height:1.5}
+.chat-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.chat-btns button{background:#1B362D;color:#fff;border:0;border-radius:10px;padding:10px 4px;font:600 .82rem Inter,sans-serif;cursor:pointer}
+.chat form :is(input,textarea):not([type=checkbox]){display:block;width:100%;margin-bottom:8px;padding:9px 11px;border:1px solid #E0D8C7;border-radius:10px;font:16px Inter,sans-serif;background:#fff;color:#1A1F1D}
+.chat label{display:flex;gap:8px;font-size:.78rem;line-height:1.4;margin-bottom:10px;align-items:flex-start}
+.chat .send{width:100%;background:#8C6A3E;color:#fff;border:0;border-radius:10px;padding:11px;font:600 .95rem Inter,sans-serif;cursor:pointer}

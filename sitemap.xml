@@ -1,16 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://genealogy-belarus.github.io/</loc></url>
-  <url><loc>https://genealogy-belarus.github.io/services.html</loc></url>
-  <url><loc>https://genealogy-belarus.github.io/gift.html</loc></url>
-  <url><loc>https://genealogy-belarus.github.io/blog.html</loc></url>
-  <url><loc>https://genealogy-belarus.github.io/about.html</loc></url>
-  <url><loc>https://genealogy-belarus.github.io/contacts.html</loc></url>
-  <url><loc>https://genealogy-belarus.github.io/article-1.html</loc></url>
-  <url><loc>https://genealogy-belarus.github.io/article-2.html</loc></url>
-  <url><loc>https://genealogy-belarus.github.io/article-3.html</loc></url>
-  <url><loc>https://genealogy-belarus.github.io/article-4.html</loc></url>
-  <url><loc>https://genealogy-belarus.github.io/article-5.html</loc></url>
-  <url><loc>https://genealogy-belarus.github.io/article-6.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://genealogy-belarus.github.io/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/"/></url>
+  <url><loc>https://genealogy-belarus.github.io/en/</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/"/></url>
+  <url><loc>https://genealogy-belarus.github.io/services.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/services.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/services.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/en/services.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/services.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/services.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/gift.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/gift.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/gift.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/en/gift.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/gift.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/gift.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/blog.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/blog.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/blog.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/en/blog.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/blog.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/blog.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/article-1.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/article-1.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/article-1.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/en/article-1.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/article-1.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/article-1.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/article-2.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/article-2.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/article-2.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/en/article-2.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/article-2.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/article-2.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/article-3.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/article-3.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/article-3.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/en/article-3.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/article-3.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/article-3.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/article-4.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/article-4.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/article-4.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/en/article-4.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/article-4.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/article-4.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/article-5.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/article-5.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/article-5.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/en/article-5.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/article-5.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/article-5.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/article-6.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/article-6.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/article-6.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/en/article-6.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/article-6.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/article-6.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/about.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/about.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/about.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/en/about.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/about.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/about.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/contacts.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/contacts.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/contacts.html"/></url>
+  <url><loc>https://genealogy-belarus.github.io/en/contacts.html</loc><xhtml:link rel="alternate" hreflang="ru" href="https://genealogy-belarus.github.io/contacts.html"/><xhtml:link rel="alternate" hreflang="en" href="https://genealogy-belarus.github.io/en/contacts.html"/></url>
 </urlset>
-
