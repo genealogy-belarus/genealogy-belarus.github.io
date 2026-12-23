@@ -15,11 +15,11 @@ var st=en?{wait:'Sending…',ok:'Sent.',fail:'Not sent. Please write here:'}:{wa
 document.querySelectorAll('form.req').forEach(function(f){
  var out=document.createElement('div');out.className='form-status';out.hidden=true;out.setAttribute('role','status');f.appendChild(out);
  f.addEventListener('submit',function(e){
-  e.preventDefault();var btn=f.querySelector('button:not([type=button])'),data={_captcha:'false',_template:'table'};
-  new FormData(f).forEach(function(v,k){if(k!=='_next'&&k!=='_captcha')data[k]=v});
+  e.preventDefault();var btn=f.querySelector('button:not([type=button])'),data={access_key:'b635650e-c032-4efa-8d65-30948f1308a7'};
+  new FormData(f).forEach(function(v,k){if(k==='_subject')data.subject=v;else if(k.charAt(0)!=='_')data[k]=v});
   btn.disabled=true;out.hidden=false;out.textContent=st.wait;
   var ac=new AbortController();setTimeout(function(){ac.abort()},15000);
-  fetch('https://formsubmit.co/ajax/'+mail,{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
+  fetch('https://api.web3forms.com/submit',{signal:ac.signal,method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)})
   .then(function(r){return r.json().then(function(d){if(!r.ok||String(d.success)!=='true')throw 0})})
   .then(function(){f.reset();out.textContent=st.ok})
   .catch(function(){out.innerHTML=st.fail+'<br>'+['tg:Telegram','wa:WhatsApp','em:Email'].map(function(x){x=x.split(':');return '<a href="#" data-go="'+x[0]+'">'+x[1]+'</a>'}).join(' · ')})
