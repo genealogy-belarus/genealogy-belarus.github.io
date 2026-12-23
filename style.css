@@ -1215,9 +1215,8 @@ a:hover { color: var(--bronze); }
 /* ===== Типографика ===== */
 h1,h2,h3,h4{text-wrap:balance}
 p,li{text-wrap:pretty}
-main p,section p,section li{text-align:justify;text-align-last:left;hyphens:auto;-webkit-hyphens:auto}
-.page-hero p,.section-head p{text-align:center;text-align-last:center;hyphens:manual;text-wrap:balance;max-width:720px;margin-inline:auto}
-@media(max-width:600px){.page-hero p,.section-head p,.hero p{text-align:left;text-align-last:left;text-wrap:pretty}}
+main p,section p,section li{text-align:left;hyphens:manual}
+.section-head p,.page-hero p{text-align:center;text-wrap:balance;max-width:720px;margin-inline:auto}
 .b2b strong{color:#fff}
 .lang-switch a{display:inline-block;text-decoration:none}
 /* ===== Виджет ===== */
@@ -1234,3 +1233,22 @@ main p,section p,section li{text-align:justify;text-align-last:left;hyphens:auto
 .chat form :is(input,textarea):not([type=checkbox]){display:block;width:100%;margin-bottom:8px;padding:9px 11px;border:1px solid #E0D8C7;border-radius:10px;font:16px Inter,sans-serif;background:#fff;color:#1A1F1D}
 .chat label{display:flex;gap:8px;font-size:.78rem;line-height:1.4;margin-bottom:10px;align-items:flex-start}
 .chat .send{width:100%;background:#8C6A3E;color:#fff;border:0;border-radius:10px;padding:11px;font:600 .95rem Inter,sans-serif;cursor:pointer}
+
+/* ===== Обновление 2026 ===== */
+.page-hero{background:radial-gradient(900px 400px at 85% 0,rgba(140,106,62,.45),transparent 70%),#1B362D;padding-block:72px;border:0}
+.page-hero :is(h1,p,.section-eyebrow){color:#F5F0E6}
+.page-hero h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1}
+.section-head h2,.text-side h2{font-size:clamp(1.7rem,3.6vw,2.6rem);line-height:1.15}
+.section-head h2::after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:#8C6A3E;margin:16px auto 0}
+.card{border:0;border-radius:22px;background:#fff;box-shadow:0 2px 6px rgba(27,54,45,.05),0 18px 40px -18px rgba(27,54,45,.22);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 28px 50px -20px rgba(27,54,45,.35)}
+.card h3{line-height:1.2}
+.card-icon{width:52px;height:52px;border-radius:16px;background:#1B362D;display:grid;place-items:center;font-size:1.4rem}
+.btn{border-radius:999px;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -8px rgba(27,54,45,.45)}
+.site-header{backdrop-filter:blur(14px);box-shadow:0 8px 24px -20px rgba(27,54,45,.5)}
+article h2{margin-top:2em;padding-left:16px;border-left:4px solid #8C6A3E;line-height:1.25}
+article p,article li{line-height:1.8}
+form.req :is(input:not([type=checkbox]),textarea){border-radius:14px;font-size:16px}
+form.req :is(input,textarea):focus{outline:2px solid #8C6A3E;outline-offset:1px}
+.form-status{margin-top:10px;padding:12px;border-radius:12px;background:#fff;color:#1B362D;font-size:.9rem;line-height:1.5}
+@media(prefers-reduced-motion:reduce){.card,.btn{transition:none}}
