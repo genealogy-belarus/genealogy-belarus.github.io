@@ -1,7 +1,7 @@
 (function(){
 var en=document.documentElement.lang==='en';
 var mail=atob('aWlqaWlAbWFpbC5ydQ=='),ph=atob('Mzc1MjU1MzU0NDEy');
-var go={tg:'https://t.me/+'+ph,wa:'https://wa.me/'+ph,em:'mailto:'+mail};
+var go={tg:'https://t.me/Genealogy_Belarus_Bot',wa:'https://wa.me/'+ph,em:'mailto:'+mail};
 var t=en?{title:'Genealogy Belarus',hi:'Hello! Tell me who you are looking for.',rule:'Phone calls are not allowed in archive reading rooms, so I reply by text only.',name:'Your name',c:'Telegram (@nickname) or Email',msg:'Your request',ok:'I consent to personal data processing.',send:'Send request',open:'Open chat',close:'Close'}
 :{title:'Генеалогия Беларуси',hi:'Здравствуйте! Напишите, кого вы ищете.',rule:'В читальных залах архива звонки запрещены — отвечаю строго текстом.',name:'Ваше имя',c:'Telegram (@ник) или Email',msg:'Ваш запрос',ok:'Согласен(на) на обработку персональных данных.',send:'Отправить заявку',open:'Открыть чат',close:'Закрыть'};
 var back=location.href.split('#')[0];
