@@ -1274,3 +1274,31 @@ form.req :is(input,textarea):focus{outline:2px solid #8C6A3E;outline-offset:1px}
 .fix-photo img:hover,.fix-cert img:hover{transform:none!important}
 .split-photo{align-items:start}
 @media(max-width:900px){.split-photo,.hero-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+/* ===== О специалисте: макет ===== */
+.pg-about .section .container{max-width:1088px}
+.pg-about p{text-align:left;hyphens:manual;text-wrap:pretty}
+.pg-about .page-hero p{text-align:center;text-wrap:balance}
+.pg-about .split-photo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.pg-about .split-photo .photo-side{order:1;position:sticky;top:100px}.pg-about .split-photo .text-side{order:2}
+.pg-about .fix-photo{aspect-ratio:3/4!important;max-width:440px;max-height:none}
+.pg-about .text-side{border-left:3px solid #8C6A3E;padding-left:36px}
+.pg-about .text-side h2{margin-top:0;text-wrap:balance}
+.pg-about .text-side p{line-height:1.8;margin-bottom:18px}
+.pg-about .text-side h2+p{font-size:1.15rem;color:#1B362D}
+.pg-about .text-side p:last-of-type{background:#fff;border-radius:0 16px 16px 0;border-left:4px solid #1B362D;padding:20px 24px;font-style:italic}
+.pg-about .grid-2 .card:last-child:nth-child(odd){grid-column:1/-1}
+.pg-about .b2b{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:48px;align-content:start;padding:48px;text-align:left}
+.pg-about .b2b>*{grid-column:2;margin:0 0 16px}
+.pg-about .b2b>.section-eyebrow{grid-column:1;grid-row:1}
+.pg-about .b2b>h2{grid-column:1;grid-row:2/span 4;align-self:start;font-size:clamp(1.6rem,2.8vw,2.1rem);line-height:1.2;text-wrap:balance}
+.pg-about .b2b>p{border-left:2px solid #C9A877;padding-left:24px;line-height:1.8;max-width:none}
+.pg-about .b2b>:not(p,h2,.section-eyebrow){padding-left:26px;display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){
+.pg-about .split-photo,.pg-about .b2b{grid-template-columns:minmax(0,1fr)!important;gap:28px}
+.pg-about .split-photo .photo-side{position:static}
+.pg-about .fix-photo{max-width:360px}
+.pg-about .text-side{padding-left:18px}
+.pg-about .b2b{padding:28px 22px;row-gap:0;gap:0}
+.pg-about .b2b>*{grid-column:1!important;grid-row:auto!important}
+.pg-about .b2b>p{padding-left:16px}.pg-about .b2b>:not(p,h2,.section-eyebrow){padding-left:0}}
