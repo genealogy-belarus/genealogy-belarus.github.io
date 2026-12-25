@@ -40,3 +40,51 @@ addEventListener('click',function(e){
 });
 addEventListener('keydown',function(e){if(e.key==='Escape'){set(false);menu(false);scroll()}});
 })();
+
+(function(){
+var en=document.documentElement.lang==='en',root=document.documentElement;
+var list=[];['photo%20(N)','photo(N)','photo_N','photo-N','photoN','Photo%20(N)'].forEach(function(p){['jpg','jpeg','png','JPG','webp','JPEG','PNG'].forEach(function(x){list.push(p+'.'+x)})});
+document.querySelectorAll('img[data-photo]').forEach(function(i){
+ var k=1,n=i.dataset.photo;
+ function next(){if(k<list.length)i.src=list[k++].replace('N',n);else i.parentNode.remove()}
+ i.addEventListener('error',next);if(i.complete&&!i.naturalWidth)next();
+});
+document.querySelectorAll('img[data-alt-name]').forEach(function(i){
+ var q=['jpeg','png','JPG','webp'].map(function(x){return i.dataset.altName+'.'+x+'?v=7'});q.push(i.dataset.old);
+ function next(){if(q.length)i.src=q.shift()}
+ i.addEventListener('error',next);if(i.complete&&!i.naturalWidth)next();
+});
+var strip=document.querySelector('.shots');
+document.querySelectorAll('[data-slide]').forEach(function(b){b.onclick=function(){strip.scrollBy({left:b.dataset.slide*strip.clientWidth*.8,behavior:'smooth'})}});
+var z=document.createElement('dialog');z.className='zoom';z.innerHTML='<img alt="">';document.body.appendChild(z);
+z.onclick=function(e){if(e.target===z){z.close()}else if(z.classList.contains('big')){z.close()}else z.classList.add('big')};
+var lens=document.createElement('div');lens.className='lens';document.body.appendChild(lens);
+var mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
+document.querySelectorAll('.shot').forEach(function(s){
+ var i=s.querySelector('img');
+ s.onclick=function(){lens.style.display='none';z.classList.remove('big');z.firstChild.src=i.src;z.firstChild.alt=i.alt;z.showModal()};
+ if(!mouse)return;
+ s.onmousemove=function(e){var r=i.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+  if(x<0||y<0||x>r.width||y>r.height){lens.style.display='none';return}
+  var st=lens.style;st.display='block';st.left=e.clientX-95+'px';st.top=e.clientY-95+'px';st.backgroundImage='url("'+i.src+'")';
+  st.backgroundSize=r.width*2.5+'px '+r.height*2.5+'px';st.backgroundPosition=(95-x*2.5)+'px '+(95-y*2.5)+'px'};
+ s.onmouseleave=function(){lens.style.display='none'};
+});
+var opts=en?{big:'Larger text',contrast:'High contrast',links:'Underline links',still:'Stop animations'}:{big:'Крупный текст',contrast:'Высокий контраст',links:'Подчеркнуть ссылки',still:'Отключить анимацию'};
+var saved={};try{saved=JSON.parse(localStorage.getItem('a11y'))||{}}catch(e){}
+var btn=document.createElement('button'),pan=document.createElement('div');
+btn.type='button';btn.className='a11y-btn';btn.setAttribute('aria-label',en?'Accessibility':'Доступность');btn.setAttribute('aria-expanded','false');
+btn.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4" r="1.6"/><path d="M4 8l8 1 8-1M12 9v5l-4 7M12 14l4 7"/></svg>';
+pan.className='a11y-panel';pan.hidden=true;
+Object.keys(opts).forEach(function(k){
+ var b=document.createElement('button');b.type='button';b.textContent=opts[k];
+ function set(v){saved[k]=v;root.classList.toggle('a11y-'+k,!!v);b.setAttribute('aria-pressed',!!v)}
+ set(saved[k]);b.onclick=function(){set(!saved[k]);try{localStorage.setItem('a11y',JSON.stringify(saved))}catch(e){}};pan.appendChild(b);
+});
+var a=document.createElement('a');a.href=(en?'contacts-en':'contacts')+'.html#access';a.textContent=en?'Accessible request form':'Доступная форма заявки';pan.appendChild(a);
+btn.onclick=function(){pan.hidden=!pan.hidden;btn.setAttribute('aria-expanded',!pan.hidden)};
+addEventListener('keydown',function(e){if(e.key==='Escape'){pan.hidden=true;btn.setAttribute('aria-expanded','false')}});
+document.body.append(pan,btn);
+var main=document.querySelector('main')||document.querySelector('section');
+if(main){main.id=main.id||'content';var s=document.createElement('a');s.className='skip';s.href='#'+main.id;s.textContent=en?'Skip to content':'Перейти к содержимому';document.body.prepend(s)}
+})();
