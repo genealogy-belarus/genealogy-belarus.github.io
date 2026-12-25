@@ -50,7 +50,7 @@ document.querySelectorAll('img[data-photo]').forEach(function(i){
  i.addEventListener('error',next);if(i.complete&&!i.naturalWidth)next();
 });
 document.querySelectorAll('img[data-alt-name]').forEach(function(i){
- var q=['jpeg','png','JPG','webp'].map(function(x){return i.dataset.altName+'.'+x+'?v=7'});q.push(i.dataset.old);
+ var q=['jpeg','png','JPG','webp'].map(function(x){return i.dataset.altName+'.'+x+'?v=9'});q.push(i.dataset.old);
  function next(){if(q.length)i.src=q.shift()}
  i.addEventListener('error',next);if(i.complete&&!i.naturalWidth)next();
 });
@@ -70,21 +70,41 @@ document.querySelectorAll('.shot').forEach(function(s){
   st.backgroundSize=r.width*2.5+'px '+r.height*2.5+'px';st.backgroundPosition=(95-x*2.5)+'px '+(95-y*2.5)+'px'};
  s.onmouseleave=function(){lens.style.display='none'};
 });
-var opts=en?{big:'Larger text',contrast:'High contrast',links:'Underline links',still:'Stop animations'}:{big:'Крупный текст',contrast:'Высокий контраст',links:'Подчеркнуть ссылки',still:'Отключить анимацию'};
+var T=en?{name:'Accessibility',size:'Text size',contrast:'High contrast',links:'Underline links',still:'Stop animations',off:'Turn everything off',read:'Read the page aloud',stop:'Stop reading',hide:'Close form',close:'Close',form:'Accessible request form'}:{name:'Для слабовидящих',size:'Размер текста',contrast:'Высокий контраст',links:'Подчеркнуть ссылки',still:'Отключить анимацию',off:'Отключить всё',read:'Озвучить страницу',stop:'Остановить озвучивание',hide:'Закрыть форму',close:'Закрыть',form:'Доступная форма заявки'};
 var saved={};try{saved=JSON.parse(localStorage.getItem('a11y'))||{}}catch(e){}
 var btn=document.createElement('button'),pan=document.createElement('div');
-btn.type='button';btn.className='a11y-btn';btn.setAttribute('aria-label',en?'Accessibility':'Доступность');btn.setAttribute('aria-expanded','false');
+btn.type='button';btn.className='a11y-btn';btn.setAttribute('aria-label',T.name);
 btn.innerHTML='<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4" r="1.6"/><path d="M4 8l8 1 8-1M12 9v5l-4 7M12 14l4 7"/></svg>';
-pan.className='a11y-panel';pan.hidden=true;
-Object.keys(opts).forEach(function(k){
- var b=document.createElement('button');b.type='button';b.textContent=opts[k];
- function set(v){saved[k]=v;root.classList.toggle('a11y-'+k,!!v);b.setAttribute('aria-pressed',!!v)}
- set(saved[k]);b.onclick=function(){set(!saved[k]);try{localStorage.setItem('a11y',JSON.stringify(saved))}catch(e){}};pan.appendChild(b);
-});
-var a=document.createElement('a');a.href=(en?'contacts-en':'contacts')+'.html#access';a.textContent=en?'Accessible request form':'Доступная форма заявки';pan.appendChild(a);
-btn.onclick=function(){pan.hidden=!pan.hidden;btn.setAttribute('aria-expanded',!pan.hidden)};
-addEventListener('keydown',function(e){if(e.key==='Escape'){pan.hidden=true;btn.setAttribute('aria-expanded','false')}});
-document.body.append(pan,btn);
+pan.className='a11y-panel';pan.hidden=true;pan.setAttribute('role','dialog');pan.setAttribute('aria-label',T.name);
+pan.innerHTML='<strong>'+T.name+'</strong><span>'+T.size+'</span><div class="a11y-row"><button type="button" data-size="0">A</button><button type="button" data-size="1">A+</button><button type="button" data-size="2">A++</button></div>'+['contrast','links','still'].map(function(k){return '<button type="button" data-opt="'+k+'">'+T[k]+'</button>'}).join('')+('speechSynthesis' in window?'<button type="button" data-read aria-pressed="false">'+T.read+'</button>':'')+'<a href="'+(en?'contacts-en':'contacts')+'.html#access">'+T.form+'</a><button type="button" data-off>'+T.off+'</button><button type="button" data-x>'+T.close+'</button>';
+function apply(){
+ var n=saved.size||0;root.classList.toggle('a11y-s1',n===1);root.classList.toggle('a11y-s2',n===2);
+ pan.querySelectorAll('[data-size]').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.size===n)});
+ pan.querySelectorAll('[data-opt]').forEach(function(b){var v=!!saved[b.dataset.opt];root.classList.toggle('a11y-'+b.dataset.opt,v);b.setAttribute('aria-pressed',v)});
+ try{localStorage.setItem('a11y',JSON.stringify(saved))}catch(e){}
+}
+function open_(o){pan.hidden=!o;btn.setAttribute('aria-expanded',o)}
+var reading=false,run=0;
+function voice(on){
+ if(!('speechSynthesis' in window))return;
+ speechSynthesis.cancel();reading=on;var me=++run;
+ var rb=pan.querySelector('[data-read]');rb.textContent=on?T.stop:T.read;rb.setAttribute('aria-pressed',on);
+ if(!on)return;
+ var els=[].filter.call(document.querySelectorAll('h1,h2,h3,p,li'),function(e){return !e.closest('nav,header,footer,.chat,.a11y-panel,dialog,form,li li,[hidden]')&&e.getClientRects().length&&e.textContent.trim()});
+ els.forEach(function(e,i){var u=new SpeechSynthesisUtterance(e.textContent.trim());u.lang=en?'en-US':'ru-RU';u.rate=.95;
+  if(i===els.length-1)u.onend=function(){if(me===run)voice(false)};speechSynthesis.speak(u)});
+}
+addEventListener('pagehide',function(){voice(false)});
+var sec=document.getElementById('access');
+function form(){if(sec){sec.hidden=location.hash!=='#access';if(!sec.hidden)sec.scrollIntoView()}}
+function hideForm(){if(!sec)return;sec.hidden=true;if(location.hash==='#access')history.replaceState(null,'',location.pathname+location.search)}
+if(sec){var cl=document.createElement('button');cl.type='button';cl.className='access-close';cl.textContent='× '+T.hide;cl.onclick=hideForm;sec.querySelector('form').prepend(cl);addEventListener('hashchange',form);form()}
+pan.onclick=function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.size)saved.size=+b.dataset.size;else if(b.dataset.opt)saved[b.dataset.opt]=!saved[b.dataset.opt];else if(b.hasAttribute('data-read'))return voice(!reading);else if(b.hasAttribute('data-off')){saved={};voice(false);hideForm()}else{voice(false);hideForm();return open_(false)}
+ apply()};
+btn.onclick=function(){open_(pan.hidden)};
+addEventListener('keydown',function(e){if(e.key==='Escape'){voice(false);open_(false)}});
+document.body.append(pan,btn);open_(false);apply();
 var main=document.querySelector('main')||document.querySelector('section');
 if(main){main.id=main.id||'content';var s=document.createElement('a');s.className='skip';s.href='#'+main.id;s.textContent=en?'Skip to content':'Перейти к содержимому';document.body.prepend(s)}
 })();
