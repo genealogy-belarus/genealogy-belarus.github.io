@@ -1351,3 +1351,5 @@ form.req :is(input,textarea):focus{outline:2px solid #8C6A3E;outline-offset:1px}
 
 #access[hidden]{display:none!important}
 .access-close{display:block;margin:0 0 16px auto;background:#fff;border:2px solid #1B362D;border-radius:999px;padding:10px 18px;font:600 1rem Inter,sans-serif;color:#1B362D;cursor:pointer}
+
+.service-card .photo.photo-full{aspect-ratio:auto;height:auto}.service-card .photo.photo-full img{height:auto;object-fit:contain;transform:none}
